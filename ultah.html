@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy 17th Birthday • Tania Rahma Kamila</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS tetap sama seperti kode Anda */
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-flower">🎀</div>
+            <div class="loading-text">For Tania</div>
+            <div class="loading-subtitle">17TH BIRTHDAY CELEBRATION</div>
+            <div class="loading-progress">
+                <div class="loading-progress-bar" id="loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container" id="mainContainer">
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <div class="progress-dot active" data-title="Home" onclick="scrollToSection('hero')"></div>
+            <div class="progress-dot" data-title="Wishes" onclick="scrollToSection('message')"></div>
+            <div class="progress-dot" data-title="Photos" onclick="scrollToSection('gallery')"></div>
+            <div class="progress-dot" data-title="Love Letter" onclick="scrollToSection('letter')"></div>
+            <div class="progress-dot" data-title="Wishes" onclick="scrollToSection('wishes')"></div>
+            <div class="progress-dot" data-title="Memories" onclick="scrollToSection('memories')"></div>
+            <div class="progress-dot" data-title="End" onclick="scrollToSection('footer')"></div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-bg-elements" id="floatingElements"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Seventeen</h1>
+                <div class="hero-subtitle">A Celebration of Love & Joy</div>
+                <div class="hero-name">Tania Rahma Kamila</div>
+                <div class="age-container">
+                    <div class="age-number">17</div>
+                    <div class="age-text">Years of Amazing Grace</div>
+                </div>
+            </div>
+            
+            <div class="scroll-hint">
+                <span>Scroll to explore</span>
+                <i class="fas fa-chevron-down" style="color: var(--pink-deep); font-size: 1.5rem;"></i>
+            </div>
+        </section>
+
+        <!-- Message Section -->
+        <section class="message-section" id="message">
+            <h2 class="section-title" id="messageTitle">Special Wishes</h2>
+            <div class="message-card" id="messageCard">
+                <div class="card-title">Dear Tania</div>
+                <div class="card-message">
+                    As you celebrate your 17th birthday, I want to wrap you in beautiful wishes. Each word here carries a dream, a prayer, and endless love for your incredible journey. May this year be filled with magical moments!
+                </div>
+                
+                <div class="message-highlights">
+                    <div class="highlight-item" onclick="showToast('✨ May your dreams shine bright!')">
+                        <div class="highlight-icon">✨</div>
+                        <div class="highlight-text">Shining Dreams</div>
+                    </div>
+                    <div class="highlight-item" onclick="showToast('💝 Endless love surrounds you!')">
+                        <div class="highlight-icon">💝</div>
+                        <div class="highlight-text">Endless Love</div>
+                    </div>
+                    <div class="highlight-item" onclick="showToast('🌸 Bloom with joy every day!')">
+                        <div class="highlight-icon">🌸</div>
+                        <div class="highlight-text">Blooming Joy</div>
+                    </div>
+                    <div class="highlight-item" onclick="showToast('🌟 Success guides your path!')">
+                        <div class="highlight-icon">🌟</div>
+                        <div class="highlight-text">Guiding Success</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section" id="gallery">
+            <div class="gallery-container">
+                <h2 class="section-title" id="galleryTitle">Beautiful Photos</h2>
+                
+                <div class="gallery-display" id="galleryDisplay">
+                    <div class="slide-content">
+                        <img src="IMG_5444.JPG.jpeg" 
+                             alt="Beautiful Tania" 
+                             class="gallery-image"
+                             id="mainImage">
+                        <div class="slide-caption" id="imageCaption">Tania yang Cantik</div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Thumbnails -->
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-thumb active" onclick="changeSlideGallery(0)">
+                        <div class="photo-badge">Tania</div>
+                        <img src="IMG_5444.JPG.jpeg" 
+                             alt="Beautiful Tania" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeSlideGallery(1)">
+                        <div class="photo-badge">Tania</div>
+                        <img src="IMG_8501.JPG.jpeg" 
+                             alt="Tania's Smile" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="gallery-thumb" onclick="changeSlideGallery(2)">
+                        <div class="photo-badge">Together</div>
+                        <img src="apayaa.jpeg" 
+                             alt="Together" 
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+                
+                <div class="gallery-nav" id="galleryNav">
+                    <button class="nav-btn" onclick="prevGallery()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="carousel-dots">
+                        <div class="carousel-dot active" onclick="changeSlideGallery(0)"></div>
+                        <div class="carousel-dot" onclick="changeSlideGallery(1)"></div>
+                        <div class="carousel-dot" onclick="changeSlideGallery(2)"></div>
+                    </div>
+                    
+                    <button class="nav-btn" onclick="nextGallery()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section class="love-letter-section" id="letter">
+            <h2 class="section-title" id="letterTitle">Love Letter</h2>
+            <div class="love-letter" id="loveLetter">
+                <h3 class="letter-title">My Dearest Tania</h3>
+                <div class="letter-text">
+                    On your seventeenth birthday, I want you to know how incredibly special you are.<br><br>
+                    
+                    Your smile brings warmth to every room you enter. Your kindness gives comfort to every heart you touch. Your laughter is a melody that brightens even the cloudiest days.<br><br>
+                    
+                    As you embark on this new chapter of your life, remember that you are capable of achieving anything you set your mind to. Your dreams are valid, your feelings are important, and your presence makes this world a better place.<br><br>
+                    
+                    Never stop believing in yourself. Never stop shining your light. And never forget how deeply you are loved and appreciated.
+                </div>
+                <div class="letter-signature">
+                    With all my love,<br>
+                    Your Secret Admirer 💖
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section class="wishes-section" id="wishes">
+            <h2 class="section-title" id="wishesTitle">Birthday Wishes</h2>
+            <div class="wishes-container">
+                <div class="wish-card" id="wishCard">
+                    <div class="wish-icon" id="wishIcon">🌸</div>
+                    <div class="wish-text" id="wishText">
+                        May each new day bring beautiful discoveries and joyful moments that make your heart sing with happiness.
+                    </div>
+                </div>
+                
+                <div class="wishes-nav" id="wishesNav">
+                    <button class="wish-nav-btn" onclick="prevWish()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="wish-counter" id="wishCounter">1 / 4</div>
+                    <button class="wish-nav-btn" onclick="nextWish()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memories Section -->
+        <section class="memories-section" id="memories">
+            <h2 class="section-title" id="memoriesTitle">Special Memories</h2>
+            <div class="memories-container">
+                <div class="memory-card" id="memoryCard">
+                    <h3 class="memory-title">Our Special Moment</h3>
+                    <div class="memory-text">
+                        This photo holds a special place in my heart. It reminds me of that beautiful day we spent together, laughing and creating memories that I'll cherish forever. Your smile in this picture is exactly how I always want to remember you - happy, radiant, and full of life.
+                    </div>
+                    <div class="memory-photo">
+                        <img src="apayaa.jpeg" 
+                             alt="Special Memory"
+                             id="memoryPhoto">
+                    </div>
+                    <div class="memory-text">
+                        Every moment with you is a treasure, and I'm grateful for every smile, every laugh, and every memory we've shared. Here's to creating many more beautiful memories together!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="footer">
+            <div class="footer-content">
+                <h2 class="footer-title" id="footerTitle">Happy Birthday</h2>
+                <div class="footer-date" id="footerDate">31 January 2025</div>
+                <div class="footer-quote" id="footerQuote">
+                    For the wonderful person who brings light and joy wherever she goes. 
+                    May your 17th year be filled with magical moments, beautiful memories, 
+                    and dreams that come true. You deserve all the happiness in the world.
+                </div>
+                <div class="copyright" id="copyright">
+                    Made with 💖 for Tania Rahma Kamila
+                </div>
+            </div>
+        </footer>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let musicPlaying = false;
+        let currentGallerySlide = 0;
+        let currentWish = 0;
+        let audio = document.getElementById('backgroundMusic');
+        
+        // GANTI: Sekarang menggunakan foto lokal Anda
+        const galleryData = [
+            {
+                image: "IMG_5444.JPG.jpeg",
+                caption: "Tania yang Cantik - Selalu Bersinar"
+            },
+            {
+                image: "IMG_8501.JPG.jpeg",
+                caption: "Senyuman Elegan Tania"
+            },
+            {
+                image: "apayaa.jpeg",
+                caption: "Bersama - Kenangan Indah"
+            }
+        ];
+        
+        // Wishes data
+        const wishes = [
+            {
+                icon: "🌸",
+                text: "May each new day bring beautiful discoveries and joyful moments that make your heart sing with happiness."
+            },
+            {
+                icon: "✨",
+                text: "May your dreams take flight and lead you to extraordinary adventures beyond your wildest imagination."
+            },
+            {
+                icon: "💖",
+                text: "May love surround you always, in friendships that last and memories that warm your heart forever."
+            },
+            {
+                icon: "🌟",
+                text: "May success be your constant companion, guiding you toward achievements that fill you with pride."
+            }
+        ];
+        
+        // ==================== INITIALIZATION ====================
+        function init() {
+            // Simulate loading progress
+            let progress = 0;
+            const loadingBar = document.getElementById('loadingBar');
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                loadingBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    showMainContent();
+                }
+            }, 100);
+            
+            // Create floating elements
+            createFloatingElements();
+        }
+        
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const symbols = ['❀', '✿', '✽', '❁', '🌸', '💮', '🏵️', '💐'];
+            
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                element.style.animationDelay = (Math.random() * 5) + 's';
+                element.style.opacity = Math.random() * 0.15 + 0.05;
+                container.appendChild(element);
+            }
+        }
+        
+        function showMainContent() {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    const mainContainer = document.getElementById('mainContainer');
+                    mainContainer.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        mainContainer.style.opacity = '1';
+                        
+                        // Preload foto-foto lokal
+                        preloadLocalPhotos();
+                        
+                        // Initialize gallery dengan foto lokal
+                        updateGallery();
+                        
+                        // Initialize wishes
+                        updateWish();
+                        
+                        // Setup scroll animations
+                        setupScrollAnimations();
+                        
+                        // Setup progress indicator
+                        setupProgressIndicator();
+                    }, 100);
+                }, 800);
+            }, 500);
+        }
+        
+        // ==================== PHOTO PRELOADING ====================
+        function preloadLocalPhotos() {
+            console.log('Preloading local photos...');
+            
+            // Preload semua foto lokal
+            const photoUrls = [
+                "IMG_5444.JPG.jpeg",
+                "IMG_8501.JPG.jpeg", 
+                "apayaa.jpeg"
+            ];
+            
+            photoUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+                img.onload = () => {
+                    console.log(`Photo loaded: ${url}`);
+                };
+                img.onerror = () => {
+                    console.warn(`Failed to load photo: ${url}`);
+                    // Fallback ke placeholder jika foto tidak ditemukan
+                    showToast(`⚠️ Foto "${url}" tidak ditemukan. Pastikan file ada di folder yang sama.`);
+                };
+            });
+        }
+        
+        // ==================== SCROLL ANIMATIONS ====================
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all revealable elements
+            const elementsToObserve = [
+                document.getElementById('messageTitle'),
+                document.getElementById('messageCard'),
+                document.getElementById('galleryTitle'),
+                document.getElementById('galleryDisplay'),
+                document.getElementById('galleryGrid'),
+                document.getElementById('galleryNav'),
+                document.getElementById('letterTitle'),
+                document.getElementById('loveLetter'),
+                document.getElementById('wishesTitle'),
+                document.getElementById('wishCard'),
+                document.getElementById('wishesNav'),
+                document.getElementById('memoriesTitle'),
+                document.getElementById('memoryCard'),
+                document.getElementById('footerTitle'),
+                document.getElementById('footerDate'),
+                document.getElementById('footerQuote'),
+                document.getElementById('copyright')
+            ];
+            
+            elementsToObserve.forEach(el => {
+                if (el) observer.observe(el);
+            });
+        }
+        
+        // ==================== PROGRESS INDICATOR ====================
+        function setupProgressIndicator() {
+            const sections = document.querySelectorAll('section, footer');
+            const dots = document.querySelectorAll('.progress-dot');
+            
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        updateProgressIndicator(id);
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+        
+        function updateProgressIndicator(sectionId) {
+            const dots = document.querySelectorAll('.progress-dot');
+            const sectionMap = {
+                'hero': 0,
+                'message': 1,
+                'gallery': 2,
+                'letter': 3,
+                'wishes': 4,
+                'memories': 5,
+                'footer': 6
+            };
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === sectionMap[sectionId]);
+            });
+        }
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // ==================== GALLERY FUNCTIONS ====================
+        function changeSlideGallery(index) {
+            currentGallerySlide = index;
+            updateGallery();
+        }
+        
+        function nextGallery() {
+            currentGallerySlide = (currentGallerySlide + 1) % galleryData.length;
+            updateGallery();
+        }
+        
+        function prevGallery() {
+            currentGallerySlide = (currentGallerySlide - 1 + galleryData.length) % galleryData.length;
+            updateGallery();
+        }
+        
+        function updateGallery() {
+            const mainImage = document.getElementById('mainImage');
+            const imageCaption = document.getElementById('imageCaption');
+            const thumbs = document.querySelectorAll('.gallery-thumb');
+            const dots = document.querySelectorAll('.carousel-dot');
+            
+            if (mainImage && imageCaption && currentGallerySlide < galleryData.length) {
+                // Add fade transition
+                mainImage.style.opacity = '0.7';
+                imageCaption.style.opacity = '0.7';
+                
+                setTimeout(() => {
+                    // Update dengan foto lokal
+                    mainImage.src = galleryData[currentGallerySlide].image;
+                    
+                    // Error handling untuk foto lokal
+                    mainImage.onerror = function() {
+                        console.warn(`Failed to load: ${galleryData[currentGallerySlide].image}`);
+                        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRjhFOEVFIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iI0U4NDM5MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkZvdG8gVGFuaWE8L3RleHQ+PC9zdmc+';
+                        showToast('⚠️ Foto tidak bisa dimuat. Pastikan file ada di folder yang sama.');
+                    };
+                    
+                    imageCaption.textContent = galleryData[currentGallerySlide].caption;
+                    
+                    // Fade back in
+                    setTimeout(() => {
+                        mainImage.style.opacity = '1';
+                        imageCaption.style.opacity = '1';
+                    }, 50);
+                }, 300);
+            }
+            
+            // Update active thumb
+            thumbs.forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === currentGallerySlide);
+            });
+            
+            // Update active dot
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentGallerySlide);
+            });
+            
+            // Show special message for "together" photo
+            if (currentGallerySlide === 2) {
+                showToast('💕 Kenangan spesial kita bersama!');
+            }
+        }
+        
+        // ==================== WISHES FUNCTIONS ====================
+        function nextWish() {
+            currentWish = (currentWish + 1) % wishes.length;
+            updateWish();
+        }
+        
+        function prevWish() {
+            currentWish = (currentWish - 1 + wishes.length) % wishes.length;
+            updateWish();
+        }
+        
+        function updateWish() {
+            const wishIcon = document.getElementById('wishIcon');
+            const wishText = document.getElementById('wishText');
+            const wishCounter = document.getElementById('wishCounter');
+            
+            if (wishIcon && wishText && wishCounter && currentWish < wishes.length) {
+                // Fade out animation
+                wishIcon.style.opacity = '0.5';
+                wishIcon.style.transform = 'scale(0.8) rotate(-180deg)';
+                wishText.style.opacity = '0.5';
+                wishText.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    // Update content
+                    wishIcon.textContent = wishes[currentWish].icon;
+                    wishText.textContent = wishes[currentWish].text;
+                    wishCounter.textContent = `${currentWish + 1} / ${wishes.length}`;
+                    
+                    // Fade in animation
+                    wishIcon.style.opacity = '1';
+                    wishIcon.style.transform = 'scale(1) rotate(0deg)';
+                    wishText.style.opacity = '1';
+                    wishText.style.transform = 'translateY(0)';
+                }, 300);
+            }
+        }
+        
+        // ==================== MUSIC FUNCTIONS ====================
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            
+            if (musicPlaying) {
+                audio.pause();
+                btn.innerHTML = '<i class="fas fa-music"></i>';
+                btn.classList.remove('playing');
+                showToast('🎵 Musik Dijeda');
+            } else {
+                audio.volume = 0.25;
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        btn.innerHTML = '<i class="fas fa-pause"></i>';
+                        btn.classList.add('playing');
+                        musicPlaying = true;
+                        showToast('🎵 Musik Diputar');
+                    }).catch(error => {
+                        showToast('🔊 Ketuk untuk mengaktifkan musik');
+                        document.addEventListener('click', enableAudioOnce, { once: true });
+                    });
+                }
+            }
+            
+            // Button animation
+            btn.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        function enableAudioOnce() {
+            audio.volume = 0;
+            audio.play().then(() => {
+                audio.pause();
+                audio.currentTime = 0;
+                audio.volume = 0.25;
+                showToast('🎵 Siap! Tekan tombol play');
+            });
+        }
+        
+        // ==================== UTILITY FUNCTIONS ====================
+        function showToast(message) {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+            
+            // Create toast
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+        
+        // ==================== START APPLICATION ====================
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'm' || e.key === 'M') {
+                toggleMusic();
+            }
+        });
+    </script>
+</body>
+</html>
